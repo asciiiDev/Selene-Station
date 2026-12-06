@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- TODO [1.1.9] Add three <meta> tags: description (see CONTENT-COPY.md), keywords, author (YOUR name) -->
+
+  <!-- TODO Add the page title:  Home | Selene Station -->
+  <meta name="description" content="Home \| Selene Station | Selene Station: live, work and research on the Moon in 2070. Apply for lunar residency.">
+  <meta name="keywords" content="Moon, lunar base, space habitat, residency, Selene Station">
+  <meta name="author" content="Alexander Combden">
+  <title>Home | Selene Station</title>
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <!-- TODO [2.3] Link css/normalize.css FIRST, then css/styles.css -->
+
+  <!-- TODO [2.19] Link css/print.css with media="print" -->
+  <link rel="stylesheet" href="css/normalize.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body id="top">
+  <!-- TODO [1.1.2] Write a comment saying Selene Station is a fictional business made for CP1520 -->
+  <!--Fictional website built for CP1520 web development by Alex Combden-->
+  <!-- ===================================================== -->
+  <!-- HEADER — build it in index.html, then copy it to every page.     -->
+  <!-- On each page, only THAT page's link gets class="current".     -->
+  <!-- ===================================================== -->
+  <header class="site-header">
+    <div class="wrap">
+      <!-- TODO [1.1.7] A link (class="brand") to index.html that contains:
+             • images/logo.png  (alt text, width 52, height 52)
+             • the text SELENE STATION — wrap the word STATION in a <span>        -->
+      <a class="brand" href="index.html">
+        <img src="images/logo.png" alt="Selene Station logo" width="52" height="52">
+        SELENE <span>STATION</span>
+      </a>
+
+      <!-- TODO [1.2.4] <nav class="main-nav" aria-label="Main"> with a <ul> of 5 links:
+             Home → index.html · Mission → mission.html · Modules → modules.html
+             Explore → explore.html · Apply → apply.html
+             On THIS page (Home) give the link class="current" aria-current="page" -->
+      <nav class="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html" class="current" aria-current="page">Home</a></li>
+          <li><a href="mission.html">Mission</a></li>
+          <li><a href="modules.html">Modules</a></li>
+          <li><a href="explore.html">Explore</a></li>
+          <li><a href="apply.html">Apply</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= SECTION 1 · HERO ================= -->
+    <section class="hero">
+      <div class="wrap">
+        <!-- TODO Paragraph class="eyebrow", an <h1>, a paragraph, and a link class="button" to apply.html
+             Text: CONTENT-COPY.md § Home › Hero. Use &middot; and &rsquo;
+             [1.1.3][1.1.6] In the <h1>, put a <br> after "Moon." so the second sentence starts on a new line
+             (<br> is an EMPTY element — no closing tag, like <img> and <hr>) -->
+        <p class="eyebrow">Now accepting residents &middot; Cycle 2070-B</p>
+        <h1>Live on the Moon.<br>Work at the edge.</h1>
+        <p>Selene Station is humanity&rsquo;s first permanent lunar town &mdash; 412 residents, six habitat zones and a front-row seat to every Earthrise.</p>
+        <a class="button" href="apply.html">Apply</a>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <!-- ================= SECTION 2 · WELCOME ================= -->
+      <section class="panel">
+        <!-- TODO <h2>Welcome to Selene</h2> -->
+        <!-- TODO [1.1.7][1.3.6] images/moon.png with class="float-right" (alt, width 300, height 300) -->
+        <!-- TODO Three paragraphs. The FIRST one gets class="lead" (drop cap is done in CSS).
+             Use <strong> and <em> where CONTENT-COPY.md shows **bold** and *italic* -->
+        <h2><strong>Welcome to Selene</strong></h2>
+        <img class="float-right" src="images/moon.png" alt="The Moon, shaded with craters" width="300" height="300">
+        <p class="lead">Forty years ago the Moon was a place you visited for three days. Today it is a place you can call home. Selene Station sits on the smooth basalt plains of the Sea of Tranquility, a short rover drive from where the first humans stepped onto the surface in 1969.</p>
+        <p>Our residents are engineers, botanists, astronomers, medics and artists. They grow their own food, recycle <strong>98% of their water</strong>, and print replacement parts from <em>regolith</em> &mdash; the grey dust that covers the lunar surface.</p>
+        <p>Whether you want a 30-day research stint or a full year under the stars, we have a module for you.</p>
+
+      </section>
+
+      <!-- ================= SECTION 3 · WHY SELENE ================= -->
+      <section class="panel">
+        <!-- TODO [1.1.11] <h2>, then <ul class="features"> with 4 <li>.
+             Each <li> = an icon <img> from icons/ (alt="" because it is decorative) + an <h3> + one sentence -->
+        <h2><strong>Why Selene?</strong></h2>
+        <ul class="features">
+          <li><img src="icons/shield-check.svg" alt="" width="24" height="24"><h3>Radiation-safe living</h3>Every module is buried under two metres of packed regolith.</li>
+          <li><img src="icons/sprout.svg" alt="" width="24" height="24"><h3>Fresh food daily</h3>Our hydroponic greenhouse grows 40 crops, from basil to strawberries.</li>
+          <li><img src="icons/flask-conical.svg" alt="" width="24" height="24"><h3>Real science</h3>Join live experiments in low-gravity biology and lunar geology.</li>
+          <li><img src="icons/orbit.svg" alt="" width="24" height="24"><h3>Earthrise views</h3>The Observation Dome gives you a 180&deg; view of home.</li>
+        </ul>
+      </section>
+
+      <!-- ================= SECTION 4 · FIRST 72 HOURS ================= -->
+      <section class="panel">
+        <!-- TODO [1.1.11] <h2>, then <ol class="steps"> with 5 steps -->
+        <h2><strong>Your first 72 hours</strong></h2>
+        <ol class="steps">
+          <li>Land at the Docking Port and pass the dust-lock decontamination.</li>
+          <li>Collect your suit, badge and personal oxygen tag.</li>
+          <li>Move into your Hab Ring pod and meet your crew lead.</li>
+          <li>Complete low-gravity safety training (walking is harder than it looks).</li>
+          <li>Watch your first Earthrise from the Observation Dome.</li>
+        </ol>
+      </section>
+
+      <!-- ================= SECTION 5 · AT A GLANCE ================= -->
+      <section class="panel">
+        <!-- TODO [1.1.10] <h2>, then <ul class="facts"> with 6 facts.
+             Entities needed: &asymp; &thinsp; &frac16; &rsquo; &minus; &deg; &plusmn; &rarr; -->
+        <h2><strong>Station at a glance</strong></h2>
+        <ul class="facts">
+          <li>Distance from Earth: &asymp; 384&thinsp;400 km</li>
+          <li>Gravity: &frac16; of Earth&rsquo;s</li>
+          <li>Surface temperature: &minus;173&deg;C to 127&deg;C</li>
+          <li>Inside temperature: 21&deg;C &plusmn; 1&deg;</li>
+          <li>Day length: &asymp; 29.5 Earth days</li>
+          <li>Residents: 412 &rarr; 600 by 2075</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===================================================== -->
+  <!-- FOOTER — identical on every page                       -->
+  <!-- ===================================================== -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <!-- TODO [1.1.10] Two paragraphs (CONTENT-COPY.md § Footer). Use &copy; and &mdash;
+             Put YOUR name in <strong>. -->
+        <p>&copy; 2070 Selene Station Residency Authority &mdash; Mare Tranquillitatis, The Moon</p>
+        <p>Fictional website built for CP1520 Web Development by <strong>Alex Combden</strong></p>
+      </div>
+      <nav aria-label="Footer">
+        <!-- TODO [1.2.5] Paragraph with an external link to NASA Artemis that opens in a NEW window
+             (target="_blank" rel="noopener") -->
+        <!-- TODO [1.2.2] Paragraph with a "Back to top" link to #top  (use &uarr;) -->
+        <p><a href="https://www.nasa.gov/humans-in-space/artemis/" target="_blank" rel="noopener"><em>Real lunar missions: NASA Artemis</em></a></p>
+        <p><a href="#top"><em>Back to top &uarr;</em></a></p>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

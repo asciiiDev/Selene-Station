@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- TODO [1.1.9] Add three <meta> tags: description (see CONTENT-COPY.md), keywords, author (YOUR name) -->
+
+  <!-- TODO Add the page title:  Modules | Selene Station -->
+
+  <!-- Favicon (given) -->
+  <link rel="icon" href="images/favicon.png" type="image/png">
+
+  <!-- TODO [2.3] Link css/normalize.css FIRST, then css/styles.css -->
+
+  <!-- TODO [2.19] Link css/print.css with media="print" -->
+</head>
+<body id="top">
+  <!-- TODO [1.1.2] Write a comment saying Selene Station is a fictional business made for CP1520 -->
+
+  <!-- ===================================================== -->
+  <!-- HEADER — build it in index.html, then copy it to every page.     -->
+  <!-- On each page, only THAT page's link gets class="current".     -->
+  <!-- ===================================================== -->
+  <header class="site-header">
+    <div class="wrap">
+      <!-- TODO [1.1.7] A link (class="brand") to index.html that contains:
+             • images/logo.png  (alt text, width 52, height 52)
+             • the text SELENE STATION — wrap the word STATION in a <span>        -->
+
+      <!-- TODO [1.2.4] <nav class="main-nav" aria-label="Main"> with a <ul> of 5 links:
+             Home → index.html · Mission → mission.html · Modules → modules.html
+             Explore → explore.html · Apply → apply.html
+             On THIS page (Modules) give the link class="current" aria-current="page" -->
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= BANNER ================= -->
+    <section class="banner">
+      <div class="wrap">
+        <!-- TODO <p class="eyebrow"> (short line above the title), then <h1>, then <p>.
+             Copy the text from this page's Banner entry in CONTENT-COPY.md -->
+      </div>
+    </section>
+
+    <div class="wrap">
+      <!-- ================= MODULE CARDS ================= -->
+      <section class="panel">
+        <!-- TODO <h2>Choose your module</h2> -->
+        <div class="cards">
+          <!-- TODO three <figure class="card"> elements. Each: <img> (alt, width 800, height 500)
+               + <figcaption> with an <h3>, a sentence, and the price in <strong>.
+               The MIDDLE card (Lab Suite) also gets <span class="badge">Most popular</span> as its first child. -->
+        </div>
+      </section>
+
+      <!-- ================= RATES TABLE ================= -->
+      <section class="panel">
+        <!-- TODO <h2>Residency rates</h2> -->
+        <!-- TODO [1.4.5] <p id="rates-summary" class="table-note"> with the summary sentence -->
+        <div class="table-scroll">
+          <!-- TODO [1.4.2–1.4.11] <table class="rates" aria-describedby="rates-summary">
+               • <caption>
+               • FOUR <colgroup>s: Module (one <col>), Stay (one <col>), Standard span="2", Premium span="2"
+               • <thead> with TWO rows (rowspan / colspan — see the diagram in the brief)
+               • THREE <tbody>s, one per module, each with 2 rows; module names are <th rowspan="2" scope="rowgroup">;
+                 the "30 days / 90 days" cells get class="term"
+               • <tfoot> with one cell spanning all 6 columns
+               Data: CONTENT-COPY.md § Modules › Rates -->
+        </div>
+      </section>
+
+      <!-- ================= TECH SPECS ================= -->
+      <section class="panel">
+        <!-- TODO <h2>, images/module-pod.jpg with class="clip-circle" (width/height 180), one paragraph -->
+        <!-- TODO [2.16] <div class="specs" tabindex="0"> with five <h3> + <p> pairs (it will scroll) -->
+      </section>
+    </div>
+  </main>
+
+  <!-- ===================================================== -->
+  <!-- FOOTER — identical on every page                       -->
+  <!-- ===================================================== -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <!-- TODO [1.1.10] Two paragraphs (CONTENT-COPY.md § Footer). Use &copy; and &mdash;
+             Put YOUR name in <strong>. -->
+      </div>
+      <nav aria-label="Footer">
+        <!-- TODO [1.2.5] Paragraph with an external link to NASA Artemis that opens in a NEW window
+             (target="_blank" rel="noopener") -->
+        <!-- TODO [1.2.2] Paragraph with a "Back to top" link to #top  (use &uarr;) -->
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

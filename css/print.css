@@ -1,0 +1,77 @@
+/* =========================================================
+   SELENE STATION — print.css (completed print stylesheet)
+   CP1520 Web Development · Project
+   Completed stylesheet supplied by Shivaji Patil
+   Linked with media="print", so it only applies on paper / PDF.
+   ========================================================= */
+@page { margin: 2cm; }
+
+/* paper is white: strip every dark background, glow and coloured text */
+* {
+  background: transparent !important;
+  color: #000 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+body {
+  background: #fff !important;
+  color: #000 !important;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12pt;
+}
+
+/* hide things that make no sense on paper */
+.main-nav, .button, .back-top, .status, .postcards, form input[type="image"], .site-footer a[href="#top"] {
+  display: none !important;
+}
+.site-header { position: static; background: none; border-bottom: 2px solid #000; }
+.brand, h1, h2, h3, legend, .eyebrow { color: #000 !important; }
+
+.hero, .banner { background: none !important; min-height: 0; padding: 12pt 0; }
+/* paper is narrower than a screen: A4 leaves about 640px between the 2cm margins */
+.wrap { padding-left: 0; padding-right: 0; }
+.panel { background: none; border: 1px solid #999; padding: 12px; }
+
+/* print the address after every external link */
+a { color: #000; }
+a[href^="http"]::after {
+  content: " (" attr(href) ")";
+  font-size: 9pt;
+}
+
+.rates, .rates thead th { background: none !important; color: #000 !important; }
+.table-scroll .rates { min-width: 0; }   /* undo the screen's 620px, or the table runs past its panel */
+.rates { font-size: 10pt; }
+.rates th, .rates td { border: 1px solid #000; padding: 4px 6px; height: auto; }
+/* paper cannot scroll: show everything that scrolls on screen */
+.specs, pre.log, .table-scroll, .map-figure { max-height: none !important; overflow: visible !important; }
+.map-figure img { max-width: 100% !important; }
+pre.log { white-space: pre-wrap; }
+.specs { clear: both; }   /* without overflow it would slide under the floated circle image */
+.rates tbody + tbody { border-top: 2px solid #000 !important; }
+
+/* the * rule above does not reach ::before or list markers */
+.timeline dt::before { background: #000 !important; box-shadow: none !important; }
+li::marker, .lead::first-letter { color: #000 !important; }   /* beat .steps li::marker etc. */
+
+table, figure, .zone { page-break-inside: avoid; }
+h2 { page-break-after: avoid; }
+
+/* "Most popular" badge: on screen it sits on the dark photo; on paper print it as a plain label above it */
+.badge {
+  position: static;
+  display: inline-block;
+  transform: none;
+  margin: 0 0 6pt;
+  padding: 0 6pt;
+  border: 1pt solid #000;
+}
+
+/* the screen divider is a gradient background, which the * rule removes: draw a plain line instead */
+hr { height: 0; border: 0; border-top: 1pt solid #000; }
+
+/* Explore: hover and Tab instructions mean nothing on paper. Hide the postcards section
+   and the zone hints, and print every zone's secret instead. */
+section:has(> .postcards), .zone .hint { display: none !important; }
+.zone .secret { display: block; }

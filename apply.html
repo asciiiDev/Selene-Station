@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- TODO [1.1.9] Add three <meta> tags: description (see CONTENT-COPY.md), keywords, author (YOUR name) -->
+
+  <!-- TODO Add the page title:  Apply | Selene Station -->
+
+  <!-- Favicon (given) -->
+  <link rel="icon" href="images/favicon.png" type="image/png">
+
+  <!-- TODO [2.3] Link css/normalize.css FIRST, then css/styles.css -->
+
+  <!-- TODO [2.19] Link css/print.css with media="print" -->
+</head>
+<body id="top">
+  <!-- TODO [1.1.2] Write a comment saying Selene Station is a fictional business made for CP1520 -->
+
+  <!-- ===================================================== -->
+  <!-- HEADER — build it in index.html, then copy it to every page.     -->
+  <!-- On each page, only THAT page's link gets class="current".     -->
+  <!-- ===================================================== -->
+  <header class="site-header">
+    <div class="wrap">
+      <!-- TODO [1.1.7] A link (class="brand") to index.html that contains:
+             • images/logo.png  (alt text, width 52, height 52)
+             • the text SELENE STATION — wrap the word STATION in a <span>        -->
+
+      <!-- TODO [1.2.4] <nav class="main-nav" aria-label="Main"> with a <ul> of 5 links:
+             Home → index.html · Mission → mission.html · Modules → modules.html
+             Explore → explore.html · Apply → apply.html
+             On THIS page (Apply) give the link class="current" aria-current="page" -->
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= BANNER ================= -->
+    <section class="banner">
+      <div class="wrap">
+        <!-- TODO <p class="eyebrow"> (short line above the title), then <h1>, then <p>.
+             Copy the text from this page's Banner entry in CONTENT-COPY.md -->
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="form-layout panel">
+
+        <!-- TODO [3.2][3.15] <form> — action="mailto:YOUR-OWN-EMAIL" method="post" enctype="text/plain"
+             Testing it: use invented data and a harmless test PDF. Send only works if an email app is
+             set up on your computer — if not, nothing may happen. That is fine: this is marked from your
+             code, not from an email arriving (CONTENT-COPY.md § Apply › Testing the form). -->
+
+          <!-- TODO [3.13] hidden input: name="form-version" value="2070-B" -->
+
+          <!-- ---------- FIELDSET 1 ---------- -->
+          <!-- TODO [3.10] <fieldset> + <legend>About you</legend>
+               Four <div class="field"> blocks, each = <label for="…"> + <input id="…">:
+               • fullname  type=text  size=40 maxlength=60 placeholder required accesskey=n
+               • email     type=email placeholder required accesskey=m
+               • phone     type=tel   placeholder="709-555-0142" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" (optional field)
+               • dob       type=date
+               NAME: every control needs name="…" — without it nothing is sent.
+               Text boxes, lists, file box, textarea: name = the same word as the id.
+               Radios: all use name="stay"; checkboxes: all use name="interest"; give each its own value.
+               [3.14] TAB ORDER: do NOT put tabindex on the form controls or the header links.
+               The Tab key already follows the order of your HTML, so write the controls in the order
+               they appear on screen. Positive numbers (tabindex="1", "2" …) override that order and break
+               radio groups: after someone picks "90 days", Tab jumps to the footer and skips the rest
+               of the form. You use tabindex="0" instead on the modules spec box and the explore postcards,
+               to make non-form elements reachable by keyboard. Radios: arrow keys move inside the group.
+               Close this </fieldset> before starting the next one. -->
+
+          <!-- ---------- FIELDSET 2 ---------- -->
+          <!-- TODO [3.6–3.9] <fieldset> + <legend>Your mission</legend>
+               • select id="module": Hab Pod / Lab Suite (selected) / Garden Loft
+               • select id="skills" multiple size=6 with optgroups Operations, Science, Community
+                 (6 options + 3 group labels = 9 rows, so the box scrolls — that is expected)
+               • radios name="stay": 30 days / 90 days / 1 year   (required on the first one)
+               • checkboxes name="interest": Moonwalks (EVA) / Rover driving / Astronomy / Gardening
+               Radios and checkboxes: put the <input> INSIDE <label class="choice">.
+               Wrap EACH group (the radios, the checkboxes) in its own nested <fieldset class="group">
+               whose <legend> is the question: "Length of stay *" / "I am interested in".
+               Close the main </fieldset> before FIELDSET 3. -->
+
+          <!-- ---------- FIELDSET 3 ---------- -->
+          <!-- TODO [3.11][3.13] <fieldset> + <legend>Documents &amp; motivation</legend>
+               • file input id="cv" accept=".pdf"
+               • textarea id="why" rows=6 cols=50 maxlength=800 required
+               Close this </fieldset>. -->
+
+          <!-- ---------- BUTTONS ---------- -->
+          <div class="form-buttons">
+            <!-- TODO [3.12][3.13] submit (value "Send application", accesskey=s), reset ("Clear form"),
+                 and an image button using icons/rocket.svg (alt "Launch application") -->
+          </div>
+
+        <!-- TODO close the </form> -->
+
+        <aside class="side-note">
+          <!-- TODO [3.1] <h2>How this form travels</h2> + an <ol> of 4 steps IN YOUR OWN WORDS
+               1 you fill in the form and press Send (the browser checks required fields)
+               2 the browser packs each field as a name=value pair
+               3 the mailto: action hands the data to your email app — if one is set up, it opens a draft
+                 (the browser may ask which app to use) and you still press Send there;
+                 the CV file is NOT attached, only its file name
+               4 on a real website the action would point to a server program that stores the data
+                 and sends back a reply page
+               Use <code> for name=value, action, mailto:
+               TODO [3.14] <h3>Keyboard shortcuts</h3> + a paragraph using <kbd> for each access key
+               (Alt + N name · Alt + M email · Alt + S send, plus the Mac keys — CONTENT-COPY.md § Apply) -->
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================================================== -->
+  <!-- FOOTER — identical on every page                       -->
+  <!-- ===================================================== -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <!-- TODO [1.1.10] Two paragraphs (CONTENT-COPY.md § Footer). Use &copy; and &mdash;
+             Put YOUR name in <strong>. -->
+      </div>
+      <nav aria-label="Footer">
+        <!-- TODO [1.2.5] Paragraph with an external link to NASA Artemis that opens in a NEW window
+             (target="_blank" rel="noopener") -->
+        <!-- TODO [1.2.2] Paragraph with a "Back to top" link to #top  (use &uarr;) -->
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

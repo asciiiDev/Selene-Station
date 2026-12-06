@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- TODO [1.1.9] Add three <meta> tags: description (see CONTENT-COPY.md), keywords, author (YOUR name) -->
+
+  <!-- TODO Add the page title:  Explore | Selene Station -->
+
+  <!-- Favicon (given) -->
+  <link rel="icon" href="images/favicon.png" type="image/png">
+
+  <!-- TODO [2.3] Link css/normalize.css FIRST, then css/styles.css -->
+
+  <!-- TODO [2.19] Link css/print.css with media="print" -->
+</head>
+<body id="top">
+  <!-- TODO [1.1.2] Write a comment saying Selene Station is a fictional business made for CP1520 -->
+
+  <!-- ===================================================== -->
+  <!-- HEADER — build it in index.html, then copy it to every page.     -->
+  <!-- On each page, only THAT page's link gets class="current".     -->
+  <!-- ===================================================== -->
+  <header class="site-header">
+    <div class="wrap">
+      <!-- TODO [1.1.7] A link (class="brand") to index.html that contains:
+             • images/logo.png  (alt text, width 52, height 52)
+             • the text SELENE STATION — wrap the word STATION in a <span>        -->
+
+      <!-- TODO [1.2.4] <nav class="main-nav" aria-label="Main"> with a <ul> of 5 links:
+             Home → index.html · Mission → mission.html · Modules → modules.html
+             Explore → explore.html · Apply → apply.html
+             On THIS page (Explore) give the link class="current" aria-current="page" -->
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= BANNER ================= -->
+    <section class="banner">
+      <div class="wrap">
+        <!-- TODO <p class="eyebrow"> (short line above the title), then <h1>, then <p>.
+             Copy the text from this page's Banner entry in CONTENT-COPY.md -->
+      </div>
+    </section>
+
+    <div class="wrap">
+      <!-- ================= STATION MAP ================= -->
+      <section class="panel">
+        <!-- TODO <h2>Station map</h2> -->
+        <div class="status">
+          <!-- TODO [1.3.4] images/beacon.gif (animated, width/height 64) + a paragraph:
+               Station status: <strong>ONLINE</strong> &middot; all six zones pressurised -->
+        </div>
+        <figure class="map-figure">
+          <!-- TODO [1.3.9] images/station-map.png (width 1000, height 560) with usemap="#station-map"
+               + a <figcaption> -->
+        </figure>
+        <!-- TODO [1.3.8][1.3.8.1] <map name="station-map"> with SIX <area> tags.
+             Shapes + coords are in CONTENT-COPY.md § Explore › Hotspots.
+             Each href jumps to a zone card below, e.g. href="#zone-docking". Every <area> needs alt text. -->
+      </section>
+
+      <!-- ================= SIX ZONES ================= -->
+      <section class="panel">
+        <!-- TODO <h2>The six zones</h2> -->
+        <div class="zones">
+          <!-- TODO six <article class="zone" id="zone-…"> cards. Each:
+               <h3>1. Docking Port</h3>
+               <p>description</p>
+               <p class="hint">Hover, or click its hotspot, for a classified detail</p>
+               <p class="secret">secret line</p>      ← hidden until hover or hotspot click (CSS) -->
+        </div>
+      </section>
+
+      <!-- ================= POSTCARDS ================= -->
+      <section class="panel">
+        <!-- TODO <h2>, a paragraph, then <div class="postcards"> with the 3 module images,
+             each with tabindex="0" so it can be reached with the Tab key -->
+      </section>
+    </div>
+  </main>
+
+  <!-- ===================================================== -->
+  <!-- FOOTER — identical on every page                       -->
+  <!-- ===================================================== -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <!-- TODO [1.1.10] Two paragraphs (CONTENT-COPY.md § Footer). Use &copy; and &mdash;
+             Put YOUR name in <strong>. -->
+      </div>
+      <nav aria-label="Footer">
+        <!-- TODO [1.2.5] Paragraph with an external link to NASA Artemis that opens in a NEW window
+             (target="_blank" rel="noopener") -->
+        <!-- TODO [1.2.2] Paragraph with a "Back to top" link to #top  (use &uarr;) -->
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

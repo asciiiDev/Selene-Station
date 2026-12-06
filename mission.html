@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- TODO [1.1.9] Add three <meta> tags: description (see CONTENT-COPY.md), keywords, author (YOUR name) -->
+  <meta name="description" content="Mission \| Selene Station | The story, timeline and crew structure of Selene Station.">
+  <meta name="keywords" content="Moon, lunar base, space habitat, residency, Selene Station">
+  <meta name="author" content="Alexander Combden">
+  <!-- TODO Add the page title:  Mission | Selene Station -->
+  <title>Mission | Selene Station</title>
+  <!-- Favicon (given) -->
+  <link rel="icon" href="images/favicon.png" type="image/png">
+
+  <!-- TODO [2.3] Link css/normalize.css FIRST, then css/styles.css -->
+
+  <!-- TODO [2.19] Link css/print.css with media="print" -->
+  <link rel="stylesheet" href="css/normalize.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+  <!-- TODO [2.2] Personal feature: an EMBEDDED <style> block here, AFTER the <link> tags.
+       It holds the CSS for your Resident profile; every selector starts with #profile
+       (for example #profile img { … }). -->
+  <style>
+    #profile{
+      font-family: fantasy;
+      font-size: large;
+      color: chartreuse;
+    }
+    #profile img{
+      width: 150px;
+      height: 150px;
+    }
+  </style>
+</head>
+<body id="top">
+  <!-- TODO [1.1.2] Write a comment saying Selene Station is a fictional business made for CP1520 -->
+  <!--Fictional website built for CP1520 web development by Alex Combden-->
+  <!-- ===================================================== -->
+  <!-- HEADER — build it in index.html, then copy it to every page.     -->
+  <!-- On each page, only THAT page's link gets class="current".     -->
+  <!-- ===================================================== -->
+  <header class="site-header">
+    <div class="wrap">
+      <!-- TODO [1.1.7] A link (class="brand") to index.html that contains:
+             • images/logo.png  (alt text, width 52, height 52)
+             • the text SELENE STATION — wrap the word STATION in a <span>        -->
+      <a class="brand" href="index.html">
+        <img src="images/logo.png" alt="Selene Station logo" width="52" height="52">
+        SELENE <span>STATION</span>
+      </a>
+
+      <!-- TODO [1.2.4] <nav class="main-nav" aria-label="Main"> with a <ul> of 5 links:
+             Home → index.html · Mission → mission.html · Modules → modules.html
+             Explore → explore.html · Apply → apply.html
+             On THIS page (Home) give the link class="current" aria-current="page" -->
+      <nav class="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html" class="current" aria-current="page">Home</a></li>
+          <li><a href="mission.html">Mission</a></li>
+          <li><a href="modules.html">Modules</a></li>
+          <li><a href="explore.html">Explore</a></li>
+          <li><a href="apply.html">Apply</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= BANNER ================= -->
+    <section class="banner">
+      <div class="wrap">
+        <!-- TODO eyebrow paragraph, <h1>, paragraph (CONTENT-COPY.md § Mission › Banner) -->
+        <p class="eyebrow">Our mission</p>
+        <h1>From footprint to town</h1>
+        <p>How a scientific outpost became a place where people raise families, run businesses and grow strawberries.</p>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <!-- ================= TABLE OF CONTENTS ================= -->
+      <nav class="toc panel" aria-label="On this page">
+        <!-- TODO [1.2.2] <h2>On this page</h2> + an <ol> of 5 links:
+             #story · #timeline · #crew · #log · #address -->
+        <h2><strong>On this page</strong></h2>
+        <ul>
+          <li><a href="#story">Our story</a></li>
+          <li><a href="#timeline">Timeline</a></li>
+          <li><a href="#crew">Crew departments</a></li>
+          <li><a href="#log">Mission log</a></li>
+          <li><a href="#address">Our address on the web</a></li>
+          <li><a href="#profile">Resident profile</a></li>
+        </ul>
+      </nav>
+
+      <!-- ================= STORY ================= -->
+      <!-- TODO [1.2.1] give this section id="story" -->
+      <section class="panel" id="story">
+        <!-- TODO [1.1.5] <h2> + the first THREE story paragraphs. Use: abbr (with title), strong, sub, sup, cite, q,
+             strong / em / b / i / mark in the "logical vs physical" sentence -->
+        <h2><strong>Our story</strong></h2>
+        <p>Selene began as a <abbr title="Lunar Surface Research Outpost">LSRO</abbr> with four scientists and one very small kitchen. The goal was <strong>permanent human presence</strong>, not another flag-and-footprint visit.</p>
+        <p>The breakthrough came when engineers learned to split ice from the south pole into H<sub>2</sub>O for drinking and O<sub>2</sub> for breathing. Suddenly every m<sup>2</sup> of habitat could be supported locally. As one founder put it in <cite>Lunar Living Quarterly</cite>, <q>the Moon stopped being a destination and became an address</q>.</p>
+        <p>Logical vs physical: <strong>strong</strong> and <em>em</em> carry meaning; <b>b</b> (draws attention) and <i>i</i> (a different voice, e.g. a term) are styled the same way but add no extra importance. <mark>Highlighted</mark> text marks something relevant.</p>
+        <!-- TODO [1.1.4] The FOURTH paragraph, with an INLINE style: bold, in a colour from YOUR palette
+             (type your yellow's value, or var(--yellow)).
+             Add a comment above it saying why inline styles are normally avoided. -->
+        <!--Inline styles are normally avoided because it makes it much harder to change styles, you have to find each and every inline style and change it instead of changing a css file.-->
+        <p style="color: pink; font-weight: bold;">This sentence uses an inline style &mdash; required once for outcome 1.1.4, and the reason we normally avoid them.</p>
+        <!-- TODO a link class="back-top" to #top -->
+        <p><a class="back-top" href="#top">Back to top &uarr;</a></p>
+      </section>
+
+      <!-- TODO [1.1.8] horizontal rule -->
+      <hr>
+
+      <!-- ================= TIMELINE ================= -->
+      <!-- TODO id="timeline" -->
+      <section class="panel" id="timeline">
+        <!-- TODO [1.1.11] <h2> + <dl class="timeline"> with 6 <dt>year</dt><dd>event</dd> pairs + back-top link -->
+        <h2>Timeline</h2>
+        <dl class="timeline">
+          <dt>2031</dt>
+          <dd>First crewed landing of the new lunar programme.</dd>
+          <dt>2038</dt>
+          <dd>Outpost LSRO opens with four permanent scientists.</dd>
+          <dt>2046</dt>
+          <dd>Ice-mining plant delivers the first locally made water.</dd>
+          <dt>2055</dt>
+          <dd>Hydroponic greenhouse feeds the whole crew for a full year.</dd>
+          <dt>2063</dt>
+          <dd>Renamed Selene Station; first civilian residents arrive.</dd>
+          <dt>2070</dt>
+          <dd>412 residents. Residency applications open to the public.</dd>
+        </dl>
+      <p><a class="back-top" href="#top">Back to top &uarr;</a></p>
+      </section>
+
+      <!-- ================= CREW ================= -->
+      <!-- TODO id="crew" -->
+      <section class="panel" id="crew">
+        <!-- TODO [1.1.11.1] <h2> + <ul class="crew"> with 3 departments.
+             Operations and Science each contain a nested <ol>; Community contains a nested <ul>. + back-top link -->
+        <h2>Our crew</h2>
+        <ul class="crew">
+          <li>Operations
+            <ol>
+              <li>Life support</li>
+              <li>Power &amp; solar farm</li>
+              <li>Docking &amp; logistics</li>
+            </ol>
+          </li>
+          <li>Science
+            <ol>
+              <li>Lunar geology</li>
+              <li>Low-gravity biology</li>
+              <li>Deep-space astronomy</li>
+            </ol>
+          </li>
+          <li>Community
+            <ul>
+              <li>Medical bay</li>
+              <li>School &amp; library</li>
+              <li>Arts &amp; media</li>
+            </ul>
+          </li>
+        </ul>
+      <p><a class="back-top" href="#top">Back to top &uarr;</a></p>
+      </section>
+      
+
+      <!-- ================= MISSION LOG ================= -->
+      <!-- TODO id="log" -->
+      <section class="panel" id="log">
+        <!-- TODO [1.4.1] <h2>, one paragraph, then a <pre class="log"> text table.
+             Spaces inside <pre> are kept exactly — line the columns up yourself. + back-top link -->
+        <h2><strong>Mission log</strong></h2>
+        <p>Our duty officers still keep the log the old way &mdash; as fixed-width text.</p>
+<pre class="log">
+CYCLE    EVENT                      STATUS     CREW
+-------  -------------------------  ---------  ----
+2070-01  Solar farm expansion       COMPLETE    38
+2070-02  Greenhouse bay 4 online    COMPLETE    12
+2070-03  Rover fleet upgrade        ACTIVE      21
+2070-04  Residency cycle B intake   OPEN       ---
+</pre>
+        <p><a class="back-top" href="#top">Back to top &uarr;</a></p>
+      </section>
+
+      <!-- ================= URL ANATOMY ================= -->
+      <!-- TODO id="address" -->
+      <section class="panel" id="address">
+        <!-- TODO [1.1.12] <h2>, then <p class="url-anatomy"> holding the URL split into four
+             <span>s: class="protocol", "domain", "path", "fragment".
+             Then <dl class="url-parts"> explaining each part. + back-top link.
+             Use https://selene-station.netlify.app/mission.html#timeline for now; after you publish,
+             use the full address of your own published mission.html and add #timeline. -->
+        <h2><strong>Our address on the web</strong></h2>
+        <p class="url-anatomy">Published address: <code>https://selene-station.netlify.app/mission.html#timeline</code></p>
+        <ul class="url-parts">
+          <li><span>https://</span> protocol: how the browser talks to the server</li>
+          <li><span>selene-station.netlify.app</span> domain: which computer</li>
+          <li><span>/mission.html</span> path: which file</li>
+          <li><span>#timeline</span> fragment: which part of the page</li>
+        </ul>
+        <p><a class="back-top" href="#top">Back to top &uarr;</a></p>
+      </section>
+
+      <!-- ================= RESIDENT PROFILE (personal feature) ================= -->
+      <!-- TODO [Personal feature] <section class="panel" id="profile"> with <h2>Resident profile</h2>,
+           your avatar (transparent PNG or short animated GIF saved in images/ — alt, width, height),
+           80–150 words about YOU as a 2070 resident (your job, your module, what you miss from Earth),
+           and a back-top link. Style it in the <style> block in <head>. Add the image to CREDITS.md.
+           Details: CONTENT-COPY.md § Personal feature. -->
+      <section class="panel" id="profile">
+        <h2><strong>Resident Profile</strong></h2>
+        <img class="round" src="images/me.png" alt="Image of a resident" width="360" height="240">
+        <p>As a 2070 resident, my job is managing the farm - watering, planting, harvesting, and expanding our strawberry plantation.</p>
+        <p>I am part of the Science module. I was hired in June of 2031 after graduating with a Masters in Low-Gravity Biology</p>
+        <p>The main thing I miss about earth is how vast and varied it is - on the moon you are in the base or outside on a lifeless rock.</p>
+        <p>However, I love my job and it keeps me occupied, so the Selene Station has been a perfect fit for me.</p>
+      <p><a class="back-top" href="#top">Back to top &uarr;</a></p>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===================================================== -->
+  <!-- FOOTER — identical on every page                       -->
+  <!-- ===================================================== -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <!-- TODO [1.1.10] Two paragraphs (CONTENT-COPY.md § Footer). Use &copy; and &mdash;
+             Put YOUR name in <strong>. -->
+        <p>&copy; 2070 Selene Station Residency Authority &mdash; Mare Tranquillitatis, The Moon</p>
+        <p>Fictional website built for CP1520 Web Development by <strong>Alex Combden</strong></p>
+      </div>
+      <nav aria-label="Footer">
+        <!-- TODO [1.2.5] Paragraph with an external link to NASA Artemis that opens in a NEW window
+             (target="_blank" rel="noopener") -->
+        <!-- TODO [1.2.2] Paragraph with a "Back to top" link to #top  (use &uarr;) -->
+        <p><a href="https://www.nasa.gov/humans-in-space/artemis/" target="_blank" rel="noopener"><em>Real lunar missions: NASA Artemis</em></a></p>
+        <p><a href="#top"><em>Back to top &uarr;</em></a></p>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

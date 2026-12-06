@@ -1,0 +1,655 @@
+/* =========================================================
+   SELENE STATION — styles.css (completed stylesheet)
+   CP1520 Web Development · Project
+   Completed stylesheet supplied by Shivaji Patil
+   Student: YOUR NAME
+
+   Cascading: when several CSS rules set the same property on the same element, the browser
+   decides, property by property, which declaration wins. !important wins first; then an inline
+   style beats a stylesheet rule; between stylesheet rules (external or embedded) the more specific
+   selector wins (id > class > element), and if they are equal the rule that comes later wins.
+   Our rules beat the browser defaults.
+   ========================================================= */
+
+/* ---------- 1. Fonts (GIVEN — open-source, self-hosted) ---------- */
+@font-face {
+  font-family: "Orbitron";
+  src: url("../fonts/orbitron-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Orbitron";
+  src: url("../fonts/orbitron-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Orbitron";
+  src: url("../fonts/orbitron-latin-900-normal.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ---------- 2. Site colours (GIVEN — change the values to choose your own colours) ---------- */
+/* Note: a few see-through backgrounds and glows further down use rgba() numbers made from these
+   colours; change those too if you want every shade to match your palette.
+   The SVG icons in icons/ are cyan (#78dce8). CSS cannot recolour an icon shown with <img>.
+   If you want them to match your palette, open each .svg in VS Code and change stroke="#78dce8". */
+:root {
+  --space: #070a1c;    /* page background      */
+  --panel: rgba(17, 21, 46, 0.88);  /* panel background (slightly see-through) */
+  --panel-2: #181d3d;  /* cards, inner boxes   */
+  --line: #2a3060;     /* borders              */
+  --text: #e8ebf5;     /* main text            */
+  --muted: #9aa3c0;    /* secondary text       */
+  --cyan: #78dce8;     /* h2, links            */
+  --yellow: #ffd866;   /* h3, buttons, current */
+  --pink: #ff6188;     /* accents              */
+  --green: #a9dc76;    /* pre text, ONLINE     */
+  --radius: 14px;
+  --wrap: 1120px;
+}
+
+/* ---------- 3. Base elements ---------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;   /* sticky header is 76px tall: #jump targets land below it, not under it */
+}
+
+body {
+  margin: 0;
+  background: var(--space) url("../images/stars-bg.jpg") center top / cover fixed;
+  color: var(--text);
+  font-family: "Inter", Arial, Helvetica, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  letter-spacing: 0.01em;
+}
+
+h1, h2, h3 {
+  font-family: "Orbitron", "Arial Black", sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  margin: 0 0 0.6em;
+}
+h1 { font-size: 2.6rem; font-weight: 900; }
+h2 { font-size: 1.6rem; color: var(--cyan); }
+h3 { font-size: 1.1rem; color: var(--yellow); word-spacing: 0.15em; }
+
+a { color: var(--cyan); }
+a:hover, a:focus { color: var(--yellow); }
+
+img { max-width: 100%; height: auto; }
+
+hr {
+  border: 0;
+  height: 2px;
+  margin: 3rem 0;
+  background: linear-gradient(90deg, transparent, var(--cyan), var(--pink), transparent);
+}
+
+/* ---------- 4. Layout wrappers (div-based) ---------- */
+.wrap {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 32px;
+  margin: 32px 0;
+}
+.panel::after { /* clearfix for floated children */
+  content: "";
+  display: block;
+  clear: both;
+}
+
+/* ---------- 5. Header + navigation ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(7, 10, 28, 0.92);
+  border-bottom: 1px solid var(--line);
+}
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 76px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--text);
+  font-family: "Orbitron", sans-serif;
+  font-weight: 900;
+  font-size: 1.15rem;
+  letter-spacing: 0.18em;
+}
+.brand img { width: 52px; height: 52px; }
+.brand span { color: var(--yellow); }
+
+.main-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 6px;
+}
+.main-nav a {
+  display: block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.main-nav a:hover,
+.main-nav a:focus {
+  color: var(--space);
+  background: var(--cyan);
+}
+.main-nav a.current {
+  color: var(--space);
+  background: var(--yellow);
+}
+
+/* ---------- 6. Hero banners ---------- */
+.hero {
+  background:
+    linear-gradient(90deg, rgba(7, 10, 28, 0.92) 0%, rgba(7, 10, 28, 0.35) 60%, transparent),
+    url("../images/hero-earthrise.jpg") center / cover no-repeat;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+.hero h1 { max-width: 14ch; }
+.hero p:not(.eyebrow) {           /* :not() keeps the eyebrow's own colour and size */
+  max-width: 46ch;
+  font-size: 1.2rem;
+  color: var(--text);
+}
+.eyebrow {
+  font-family: "Orbitron", sans-serif;
+  font-weight: 500;
+  color: var(--pink);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+.banner {
+  background:
+    linear-gradient(rgba(7, 10, 28, 0.55), rgba(7, 10, 28, 0.95)),
+    url("../images/hero-earthrise.jpg") center 30% / cover no-repeat;
+  padding: 72px 0 40px;
+  border-bottom: 1px solid var(--line);
+}
+.banner p:not(.eyebrow) { color: var(--muted); max-width: 60ch; }
+
+.button {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--space);
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 0 24px rgba(255, 216, 102, 0.45);
+}
+.button:hover, .button:focus { background: var(--pink); color: var(--space); }
+
+/* ---------- 7. Home page ---------- */
+.float-right {
+  float: right;
+  width: 300px;
+  margin: 0 0 16px 32px;
+}
+.lead::first-letter {
+  float: left;
+  font-family: "Orbitron", sans-serif;
+  font-size: 3.4rem;
+  line-height: 1;
+  padding: 4px 10px 0 0;
+  color: var(--yellow);
+}
+.lead::first-line { font-weight: 600; }
+
+.features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+.features > li {               /* child selector: only the <li>s directly inside .features */
+  background: var(--panel-2);
+  border-left: 4px solid var(--cyan);
+  border-radius: 10px;
+  padding: 16px 18px 16px 64px;
+  position: relative;
+}
+.features img {
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  width: 30px;
+}
+
+.steps { padding-left: 1.4em; }
+.steps li { margin-bottom: 8px; }
+.steps li::marker { color: var(--pink); font-family: "Orbitron", sans-serif; }
+
+.facts {
+  list-style: square;
+  columns: 2;
+  column-gap: 40px;
+}
+.facts li::marker { color: var(--yellow); }
+
+/* ---------- 8. Mission page ---------- */
+.toc {
+  background: var(--panel-2);
+  border-radius: 10px;
+  padding: 18px 24px;
+}
+.toc ol { margin: 0; list-style-type: upper-roman; }
+.toc a { text-decoration: none; }
+
+.timeline {
+  position: relative;
+  margin: 0;
+  padding-left: 36px;
+  border-left: 2px dashed var(--line);
+}
+.timeline dt {
+  position: relative;
+  font-family: "Orbitron", sans-serif;
+  color: var(--yellow);
+  margin-top: 18px;
+}
+.timeline dt::before {
+  content: "";
+  position: absolute;
+  left: -46px;
+  top: 4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--pink);
+  box-shadow: 0 0 12px var(--pink);
+}
+.timeline dd { margin: 4px 0 0; color: var(--muted); }
+
+.crew { list-style-type: square; }
+.crew > li { margin-bottom: 10px; font-weight: 600; }
+.crew ol { list-style-type: lower-alpha; font-weight: 400; color: var(--muted); }
+.crew ul { list-style-type: circle; font-weight: 400; color: var(--muted); }
+
+pre.log {
+  background: #050714;
+  color: var(--green);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px;
+  overflow-x: auto;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.url-anatomy {
+  font-family: "Courier New", monospace;
+  font-size: 1.1rem;
+  background: #050714;
+  padding: 16px;
+  border-radius: 10px;
+  word-break: break-all;
+}
+.url-anatomy .protocol { color: var(--pink); }
+.url-anatomy .domain { color: var(--yellow); }
+.url-anatomy .path { color: var(--cyan); }
+.url-anatomy .fragment { color: var(--green); }
+.url-parts dt { font-weight: 600; color: var(--text); }
+.url-parts dd { margin: 0 0 10px 20px; color: var(--muted); }
+
+.back-top {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ---------- 9. Modules page: cards ---------- */
+.cards {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.card {
+  position: relative;            /* containing block for the badge */
+  flex: 1 1 300px;
+  margin: 0;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;              /* clips the zooming image */
+}
+.card img {
+  display: block;
+  width: 100%;
+  transition: transform 0.4s;
+}
+.card:hover img { transform: scale(1.08); }
+.card figcaption { padding: 16px 20px 22px; }
+.card figcaption strong { color: var(--yellow); }
+.badge {
+  position: absolute;
+  top: 14px;
+  right: -36px;
+  z-index: 2;
+  transform: rotate(35deg);
+  background: var(--pink);
+  color: var(--space);
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  padding: 4px 44px;
+  text-transform: uppercase;
+}
+
+/* ---------- 10. Modules page: table ---------- */
+.rates {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(17, 21, 46, 0.9) url("../images/grid-bg.png");
+  font-size: 0.95rem;
+}
+.rates caption {
+  caption-side: top;
+  text-align: left;
+  font-family: "Orbitron", sans-serif;
+  color: var(--yellow);
+  padding-bottom: 12px;
+}
+.rates th, .rates td {
+  border: 1px solid var(--line);
+  padding: 12px 14px;
+  height: 48px;
+}
+.rates thead th {
+  background: var(--panel-2);
+  color: var(--cyan);
+  text-align: center;
+  vertical-align: middle;
+}
+.rates tbody th {
+  text-align: left;
+  vertical-align: top;
+  color: var(--text);
+  width: 22%;
+}
+.rates td { text-align: right; font-variant-numeric: tabular-nums; }
+.rates td.term { text-align: left; color: var(--muted); }
+.rates tbody + tbody { border-top: 2px solid var(--cyan); }  /* separates the module groups */
+.rates tbody tr:nth-child(even) { background: rgba(120, 220, 232, 0.06); }
+.rates tbody tr:hover { background: rgba(255, 216, 102, 0.14); }
+.rates tfoot td {
+  text-align: center;
+  color: var(--muted);
+  font-style: italic;
+}
+.table-note { color: var(--muted); font-size: 0.9rem; }
+#rates-summary { border-left: 3px solid var(--cyan); padding-left: 12px; }   /* ID selector */
+.table-scroll { overflow-x: auto; }           /* wide table scrolls on phones */
+.table-scroll .rates { min-width: 620px; }
+
+.specs {
+  max-height: 220px;
+  overflow: auto;
+  background: #050714;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0 20px;
+}
+.clip-circle {
+  float: left;
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  clip-path: circle(48% at 50% 50%);
+  margin: 0 24px 12px 0;
+}
+
+/* ---------- 11. Explore page ---------- */
+.map-figure { margin: 0; overflow-x: auto; }   /* map scrolls inside its own box on phones */
+.map-figure img { display: block; max-width: none; border-radius: var(--radius); border: 1px solid var(--line); }
+/* max-width: none keeps the map at 1000px: <area> coords are fixed pixels, so a shrunk image breaks the hotspots */
+.map-figure figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
+
+.status {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--panel-2);
+  border-radius: 10px;
+  padding: 10px 18px;
+  margin-bottom: 20px;
+}
+.status img { width: 64px; }
+.status strong { color: var(--green); letter-spacing: 0.1em; }
+
+.zones {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.zone {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  scroll-margin-top: 100px;
+}
+.zone:target {
+  border-color: var(--yellow);
+  box-shadow: 0 0 0 3px rgba(255, 216, 102, 0.35);
+}
+.zone .secret {
+  display: none;
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  background: rgba(255, 97, 136, 0.15);
+  color: var(--pink);
+  font-size: 0.9rem;
+}
+.zone:hover .secret,
+.zone:target .secret { display: block; }   /* :target = reachable by keyboard via the map */
+.hint { color: var(--muted); font-size: 0.85rem; }
+
+/* stacked postcards */
+.postcards {
+  position: relative;
+  height: 330px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+.postcards img {
+  position: absolute;
+  width: 340px;
+  border: 8px solid #f4f1e8;
+  border-bottom-width: 36px;
+  border-radius: 4px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+  transition: transform 0.3s;
+}
+.postcards img:nth-child(1) { left: 0; top: 30px; transform: rotate(-8deg); z-index: 1; }
+.postcards img:nth-child(2) { left: 150px; top: 0; transform: rotate(3deg); z-index: 2; }
+.postcards img:nth-child(3) { left: 300px; top: 40px; transform: rotate(10deg); z-index: 3; }
+.postcards img:hover,
+.postcards img:focus { z-index: 10; transform: rotate(0) scale(1.05); }
+
+/* ---------- 12. Apply page: form ---------- */
+.form-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+.form-layout::after { content: none; }   /* the .panel clearfix is not needed in a grid */
+fieldset {
+  min-width: 0;                  /* lets fieldsets shrink on small screens */
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px 22px 8px;
+  margin: 0 0 22px;
+}
+legend {
+  font-family: "Orbitron", sans-serif;
+  color: var(--yellow);
+  padding: 0 10px;
+}
+.field { margin-bottom: 16px; }
+.field label, .field .label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+input[type="text"], input[type="email"], input[type="tel"], input[type="date"],
+select, textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #6b74a3;      /* >= 3:1 against the dark fill, so the box edge is visible */
+  background: #050714;
+  color: var(--text);
+  font: inherit;
+}
+input[type="file"] { max-width: 100%; }
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--cyan);
+  border-color: var(--cyan);
+}
+input:invalid:not(:placeholder-shown) { border-color: var(--pink); }
+fieldset.group {                 /* nested group for radios / checkboxes */
+  border: 0;
+  padding: 0;
+  margin: 0 0 16px;
+}
+fieldset.group legend {
+  font-family: inherit;
+  color: var(--text);
+  font-weight: 600;
+  padding: 0;
+  margin-bottom: 6px;
+}
+.group .choice { display: inline-block; margin: 0 18px 8px 0; font-weight: 400; }
+.form-buttons { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.form-buttons input[type="submit"],
+.form-buttons input[type="reset"] {
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: 0;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.form-buttons input[type="submit"] { background: var(--yellow); color: var(--space); }
+.form-buttons input[type="reset"] { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+.form-buttons input[type="image"] {
+  width: 48px;
+  height: 48px;
+  padding: 8px;
+  border-radius: 50%;
+  background: var(--panel-2);
+  border: 1px solid var(--cyan);
+}
+.side-note {
+  background: var(--panel-2);
+  border-radius: 12px;
+  padding: 20px;
+  font-size: 0.95rem;
+}
+.side-note ol { padding-left: 1.2em; }
+kbd {
+  background: #050714;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 0.85em;
+}
+
+/* ---------- 13. Footer ---------- */
+.site-footer {
+  margin-top: 48px;
+  padding: 32px 0;
+  background: rgba(5, 7, 20, 0.95);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.site-footer .wrap {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.site-footer p { margin: 4px 0; }
+
+/* ---------- 14. Responsive ---------- */
+@media (max-width: 760px) {
+  html { scroll-padding-top: 16px; }   /* header is no longer sticky, so nothing covers the target */
+  body { font-size: 16px; }
+  h1 { font-size: 1.9rem; }
+  .site-header { position: static; }
+  .site-header .wrap { flex-direction: column; padding-top: 12px; padding-bottom: 12px; }
+  .main-nav ul { flex-wrap: wrap; justify-content: center; }
+  .hero { min-height: 420px; }
+  .float-right { float: none; display: block; margin: 0 auto 16px; width: 220px; }
+  .features, .zones, .form-layout { grid-template-columns: minmax(0, 1fr); }
+  .facts { columns: 1; }
+  .panel { padding: 20px; }
+  .postcards { height: auto; }
+  .postcards img { position: static; display: block; box-sizing: border-box; width: 100%; margin-bottom: 16px; transform: none; }
+  .postcards img:nth-child(n) { transform: none; }   /* as specific as the :nth-child() tilts above, and later, so it wins */
+}
